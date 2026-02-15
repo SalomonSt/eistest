@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EisExpress Terminal Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🍨 EisExpress – Gastro Terminal Demo</h1>
+      <p>
+        Beispiel für ein Eiscafé: Bestellung an der Theke erfassen und live an die
+        Küche senden.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Service-Terminal (Theke)</h2>
+        <form id="order-form">
+          <label>
+            Tisch / Name
+            <input id="customer" type="text" placeholder="z. B. Tisch 4 oder Anna" required />
+          </label>
+
+          <label>
+            Produkt
+            <select id="product" required>
+              <option value="">Bitte wählen</option>
+              <option>Spaghetti-Eis</option>
+              <option>Nussbecher</option>
+              <option>Vanille Kugel</option>
+              <option>Schoko Kugel</option>
+              <option>Eiskaffee</option>
+              <option>Waffel mit 2 Kugeln</option>
+            </select>
+          </label>
+
+          <label>
+            Menge
+            <input id="qty" type="number" min="1" value="1" required />
+          </label>
+
+          <label>
+            Notiz
+            <input id="note" type="text" placeholder="z. B. ohne Sahne" />
+          </label>
+
+          <button type="submit">Bestellung an Küche senden</button>
+        </form>
+
+        <div class="kpi-grid">
+          <article>
+            <h3>Gesendete Bestellungen</h3>
+            <p id="kpi-created">0</p>
+          </article>
+          <article>
+            <h3>In Arbeit</h3>
+            <p id="kpi-progress">0</p>
+          </article>
+          <article>
+            <h3>Fertig</h3>
+            <p id="kpi-done">0</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Küchen-Terminal</h2>
+        <p class="hint">Hier sieht das Küchenteam alle offenen Bestellungen live.</p>
+        <ul id="kitchen-list" class="ticket-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Tipp: Für zwei echte Terminals kann dieselbe Logik über eine API/WebSocket
+        auf zwei Geräten laufen.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
